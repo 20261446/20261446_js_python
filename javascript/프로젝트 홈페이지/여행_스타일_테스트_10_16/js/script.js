@@ -472,26 +472,52 @@ function buildTravelComment(type) {
     return comments[randomIndex];
 }
 
-
     function buildTravelChecklist(type) {
         const items = [];
-        items.push(type.letters.nature === "N"
-            ? "자연 풍경을 즐길 수 있는 장소와 산책 코스 찾아보기"
-            : "대중교통, 쇼핑 구역, 실내 관광지 위치 확인하기");
-        items.push(type.letters.social === "E"
-            ? "함께 즐길 체험이나 활기찬 장소를 일정에 넣기"
-            : "혼자 쉬거나 조용히 머물 수 있는 시간을 확보하기");
-        items.push(type.letters.planning === "P"
-            ? "이동 시간과 예약 시간을 포함한 일정표 준비하기"
-            : "꼭 가고 싶은 곳만 정하고 나머지 일정은 여유롭게 비워두기");
-        items.push(type.letters.food === "F"
-            ? "가고 싶은 맛집의 영업시간과 웨이팅 여부 확인하기"
-            : "동선에 맞춰 간단히 식사할 수 있는 곳 찾아두기");
-        items.push(type.letters.sights === "L"
-            ? "대표 관광지의 입장료와 예약 여부 확인하기"
-            : "현지 시장이나 골목 등 숨은 장소 찾아보기");
+
+        // 1. 자연 / 인프라 성향
+        if (type.letters.nature === "N") {
+            items.push("자연 풍경을 즐길 수 있는 장소와 산책 코스 찾아보기");
+            items.push("여행지 날씨를 확인하고 야외 활동 준비하기");
+        } else {
+            items.push("대중교통, 쇼핑 구역, 실내 관광지 위치 확인하기");
+            items.push("비가 오거나 날씨가 나쁠 때 갈 실내 장소 찾아보기");
+        }
+
+        // 2. 외향 / 내향 성향
+        if (type.letters.social === "E") {
+            items.push("함께 즐길 체험이나 활기찬 장소 일정에 넣기");
+        } else {
+            items.push("혼자 쉬거나 조용히 머물 수 있는 시간 확보하기");
+        }
+
+        // 3. 계획 / 즉흥 성향
+        if (type.letters.planning === "P") {
+            items.push("이동 경로와 예약 시간을 포함한 일정표 준비하기");
+        } else {
+            items.push("꼭 가고 싶은 곳만 정하고 자유 시간 남겨두기");
+        }
+
+        // 4. 음식 선호 / 비선호 성향
+        if (type.letters.food === "F") {
+            items.push("가고 싶은 맛집의 영업시간과 웨이팅 여부 확인하기");
+        } else {
+            items.push("관광 동선에 맞춰 간단히 식사할 장소 찾아두기");
+        }
+
+        // 5. 명소 선호 / 비선호 성향
+        if (type.letters.sights === "L") {
+            items.push("대표 관광지의 입장료와 예약 여부 확인하기");
+        } else {
+            items.push("현지 시장이나 골목 등 숨은 장소 찾아보기");
+        }
+
+        // 6. 모든 유형 공통 준비
+        items.push("숙소 예약과 귀가 교통편 확인하기");
+
         return items;
     }
+
 
     function buildRegionRecommendation(type) {
         // 지역별/유형별 최종 추천은 팀에서 확정한 자료가 나오면 교체할 임시 예시입니다.
@@ -544,8 +570,19 @@ function buildTravelComment(type) {
         const scores = calculateTravelScores();
         const type = determineTravelType(scores);
 
+        
         // 유형 제목 표시
         byId("result-title").textContent = type.title;
+
+        // 여행 스타일 알파벳 코드 표시
+        const typeCodeElement = byId("result-type-code");
+
+        if (typeCodeElement) {
+            typeCodeElement.textContent = type.code
+                .split("")
+                .join(" · ");
+        }
+
 
         // 유형별 고정 설명 표시
         const descriptionElement = byId("result-type-description");
@@ -564,24 +601,37 @@ function buildTravelComment(type) {
         byId("result-region").textContent =
             `추천 지역: ${buildRegionRecommendation(type)}`;
 
+        
         // 맞춤 체크리스트 표시
         const checklist = byId("result-checklist");
         checklist.innerHTML = "";
 
-        buildTravelChecklist(type).forEach(item => {
+        buildTravelChecklist(type).forEach((item, index) => {
             const li = document.createElement("li");
-            li.className = "flex items-center space-x-2";
+            li.className = "checklist-item";
 
-            const bullet = document.createElement("span");
-            bullet.className =
-                "w-1.5 h-1.5 bg-orange-500 rounded-full shrink-0";
+            const label = document.createElement("label");
+            label.htmlFor = `checklist-item-${index}`;
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.id = `checklist-item-${index}`;
 
             const text = document.createElement("span");
             text.textContent = item;
 
-            li.append(bullet, text);
+            checkbox.addEventListener("change", () => {
+                li.classList.toggle("is-completed", checkbox.checked);
+                updateChecklistProgress();
+            });
+
+            label.append(checkbox, text);
+            li.appendChild(label);
             checklist.appendChild(li);
         });
+
+        updateChecklistProgress();
+
 
         // 모든 결과 정보를 준비한 다음 결과 화면 표시
         byId("screen-intro").classList.add("hidden");
@@ -591,6 +641,82 @@ function buildTravelComment(type) {
         // 개발자 도구에서 결과 코드와 점수 확인
         console.log("여행 스타일 유형:", type.code, "축별 점수:", scores);
     }
+
+
+    // 체크리스트 진행률 업데이트
+    function updateChecklistProgress() {
+        const checklist = byId("result-checklist");
+        const countElement = byId("checklist-count");
+        const progressBar = byId("checklist-progress-bar");
+        const progressText = byId("checklist-progress-text");
+
+        if (!checklist || !countElement || !progressBar || !progressText) {
+            return;
+        }
+
+        const checkboxes = checklist.querySelectorAll(
+            'input[type="checkbox"]'
+        );
+        const total = checkboxes.length;
+        const completed = checklist.querySelectorAll(
+            'input[type="checkbox"]:checked'
+        ).length;
+
+        const percentage = total === 0
+            ? 0
+            : Math.round((completed / total) * 100);
+
+        countElement.textContent = `${completed} / ${total}`;
+        progressBar.style.width = `${percentage}%`;
+
+        if (completed === total && total > 0) {
+            progressText.textContent = "🎉 여행 준비 완료! 즐거운 여행 되세요.";
+        } else if (completed === 0) {
+            progressText.textContent = "하나씩 체크하며 여행을 준비해 보세요.";
+        } else {
+            progressText.textContent =
+                `여행 준비 ${percentage}% 완료! 조금만 더 준비해 봐요.`;
+        }
+    }
+
+
+
+    // 체크리스트 초기화 버튼
+    byId("checklist-reset-btn").addEventListener("click", () => {
+        const checkboxes = byId("result-checklist").querySelectorAll(
+            'input[type="checkbox"]'
+        );
+
+        checkboxes.forEach(checkbox => {
+            checkbox.checked = false;
+            checkbox.closest("li").classList.remove("is-completed");
+        });
+
+        updateChecklistProgress();
+    });
+
+    // 체크리스트 복사 버튼
+    byId("checklist-copy-btn").addEventListener("click", async () => {
+        const checkboxes = byId("result-checklist").querySelectorAll(
+            'input[type="checkbox"]'
+        );
+
+        const lines = Array.from(checkboxes).map(checkbox => {
+            const text = checkbox.closest("label").querySelector("span").textContent;
+            return `${checkbox.checked ? "[x]" : "[ ]"} ${text}`;
+        });
+
+        const copyText = lines.join("\n");
+
+        try {
+            await navigator.clipboard.writeText(copyText);
+            alert("체크리스트를 복사했어요!");
+        } catch (error) {
+            console.error("체크리스트 복사 실패:", error);
+            alert("복사에 실패했어요. 브라우저 권한을 확인해 주세요.");
+        }
+    });
+
 
 
 

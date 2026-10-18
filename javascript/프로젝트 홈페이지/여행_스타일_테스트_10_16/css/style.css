@@ -203,4 +203,133 @@
         }
     
 
+        
+/* ========================================
+   여행 스타일 맞춤 체크리스트
+======================================== */
+
+/* 체크리스트 카드 */
+.travel-checklist-card {
+    border: 1px solid #F1E4D8;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #FFFCF8, #FFF7ED);
+    box-shadow: 0 6px 18px rgba(120, 73, 35, 0.05);
+}
+
+/* 체크리스트 제목 */
+.travel-checklist-card h3 {
+    color: #45352D;
+    letter-spacing: -0.025em;
+    line-height: 1.6;
+}
+
+/* 체크리스트 항목 */
+#result-checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 12px;
+    border: 1px solid #F0E7DE;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+/* 체크박스 */
+#result-checklist input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    accent-color: #EA580C;
+    cursor: pointer;
+}
+
+/* 체크 가능한 항목의 글자 */
+#result-checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    cursor: pointer;
+    line-height: 1.7;
+}
+
+/* 완료한 항목 */
+#result-checklist li.is-completed {
+    background-color: #FFF7ED;
+    border-color: #FDBA74;
+}
+
+#result-checklist li.is-completed label {
+    color: #9A6B4B;
+    text-decoration: line-through;
+    text-decoration-color: #C08457;
+}
+
+/* 진행률 바 */
+.checklist-progress-fill {
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* 체크리스트 버튼 */
+.checklist-action-btn {
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #E7D5C4;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    color: #7C3D20;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.checklist-action-btn:hover {
+    background-color: #FFF0E0;
+    border-color: #FDBA74;
+}
+
+.checklist-action-btn:active {
+    transform: scale(0.98);
+}
+
+.checklist-action-btn:focus-visible {
+    outline: 3px solid #FDBA74;
+    outline-offset: 3px;
+}
+
+/* 모바일 화면 */
+@media (max-width: 480px) {
+    .travel-checklist-card {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    #result-checklist li {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .checklist-action-btn {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+}
+
+/* 움직임 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+    .checklist-progress-fill,
+    #result-checklist li,
+    .checklist-action-btn {
+        transition: none;
+    }
+}
+
+
 
