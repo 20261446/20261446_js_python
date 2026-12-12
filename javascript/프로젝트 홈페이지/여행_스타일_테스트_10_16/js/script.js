@@ -334,7 +334,7 @@ const travelTypeComments = {
     ],
     NQPFX: [
         "자연이 좋은 이유: 나무나 풀은 나한테 말을 걸거나 리액션을 요구하지 않아서.",
-        "쉬러 가서 진짜 숨만 쉬고 있음. 남들이 보면 어디 아픈 사람인 줄 앎.",
+        "쉬러 가서 진짜 숨만 쉬고 있음. 남들이 보면 어디 아픈 사람인 줄 쎔.",
         "'나 찾아가지 마' 감성으로 떠났는데 막상 아무한테도 연락 안 오면 은근 섭섭해함."
     ],
     NQPOL: [
@@ -628,7 +628,11 @@ function buildRegionRecommendation(type) {
         },
         "차분한 고택 탐방가": {
             region: "전주",
+<<<<<<< HEAD
             attraction: "전주 경기전 대나무숲"
+=======
+            attraction: "경기전"
+>>>>>>> d69545edba915f1a8c8be2315c0f240c86eb475a
         },
         "전통 문화 미식가": {
             region: "전주",
@@ -660,6 +664,7 @@ function buildRegionRecommendation(type) {
             type.title
         );
 
+<<<<<<< HEAD
         return "추천 정보를 준비 중입니다.";
     }
 
@@ -703,6 +708,16 @@ function buildRegionRecommendation(type) {
     }
 
 
+=======
+        return { text: "추천 정보를 준비 중입니다.", query: "대한민국 여행" };
+    }
+
+    return {
+        text: `${recommendation.region} | 대표 관광지: ${recommendation.attraction}`,
+        query: `${recommendation.region} ${recommendation.attraction}`
+    };
+}
+>>>>>>> d69545edba915f1a8c8be2315c0f240c86eb475a
 
     function displayTravelResult() {
         const scores = calculateTravelScores();
@@ -735,10 +750,19 @@ function buildRegionRecommendation(type) {
         byId("result-ai-comment").textContent =
             `"${buildTravelComment(type)}"`;
 
-        // 추천 지역 표시
+        // 추천 지역 표시 및 카카오맵 바로가기 버튼 동적 연동
+        const regionInfo = buildRegionRecommendation(type);
         byId("result-region").textContent =
-            `추천 지역: ${buildRegionRecommendation(type)}`;
+            `추천 지역: ${regionInfo.text}`;
 
+<<<<<<< HEAD
+=======
+        const kakaoMapBtn = byId("kakao-map-btn");
+        if (kakaoMapBtn) {
+            kakaoMapBtn.href = `https://map.kakao.com/?q=${encodeURIComponent(regionInfo.query)}`;
+        }
+
+>>>>>>> d69545edba915f1a8c8be2315c0f240c86eb475a
         
         // 맞춤 체크리스트 표시
         const checklist = byId("result-checklist");
@@ -746,10 +770,18 @@ function buildRegionRecommendation(type) {
 
         buildTravelChecklist(type).forEach((item, index) => {
             const li = document.createElement("li");
+<<<<<<< HEAD
             li.className = "checklist-item";
 
             const label = document.createElement("label");
             label.htmlFor = `checklist-item-${index}`;
+=======
+            li.className = "checklist-item flex items-center space-x-2";
+
+            const label = document.createElement("label");
+            label.htmlFor = `checklist-item-${index}`;
+            label.className = "flex items-center space-x-2 cursor-pointer w-full";
+>>>>>>> d69545edba915f1a8c8be2315c0f240c86eb475a
 
             const checkbox = document.createElement("input");
             checkbox.type = "checkbox";
@@ -892,3 +924,5 @@ function buildRegionRecommendation(type) {
     window.restartTest = resetTravelTest;
     window.showRandomTravelResult = showRandomTravelResult;
 })();
+
+

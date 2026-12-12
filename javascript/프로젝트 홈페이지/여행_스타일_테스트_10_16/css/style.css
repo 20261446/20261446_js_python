@@ -1,6 +1,6 @@
 
     
-        /* 기본 화면 */
+       /* 기본 화면 */
         * {
             box-sizing: border-box;
         }
@@ -691,7 +691,10 @@ font-size: 15px;
     font-size: 12px;
 }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> d69545edba915f1a8c8be2315c0f240c86eb475a
 }
 
 /* STREAMING_CHUNK:Setting accessibility reduced motion queries... */
@@ -708,5 +711,8 @@ button,
     transition: none;
 }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> d69545edba915f1a8c8be2315c0f240c86eb475a
 }
