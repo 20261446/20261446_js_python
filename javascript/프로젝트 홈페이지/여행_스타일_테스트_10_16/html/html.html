@@ -10,185 +10,303 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 
+<body class="min-h-screen overflow-x-hidden flex flex-col items-center justify-center py-8 sm:py-12 lg:py-16 px-4 sm:px-8 bg-slate-50">
 
-<body class="min-h-screen flex flex-col items-center justify-start pt-8 pb-8 px-4 sm:px-6 lg:px-8">
-
-
-    <div id="app" class="w-full max-w-xl mx-auto">
+    <div id="app" class="w-full max-w-lg md:max-w-3xl lg:max-w-4xl mx-auto">
         
         <!-- ==================== SCREEN 1: INTRO ==================== -->
-        <div id="screen-intro" class="fade-in bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100 flex flex-col items-center text-center relative overflow-hidden">
+        <div id="screen-intro" class="fade-in bg-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl border border-slate-100 flex flex-col md:flex-row items-center gap-8 lg:gap-10 text-center md:text-left relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-orange-400 to-amber-500"></div>
             
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2 mt-2">나의 여행 취향 찾기</h1>
-            <p class="text-sm text-slate-500 mb-8">나는 어떤 여행자일까?</p>
-            
-            
-            
             <!-- 대표 여행 이미지 -->
-            <div class="w-full max-w-sm mb-8 overflow-hidden rounded-2xl">
-                
+            <div class="w-full md:w-1/2 shrink-0 overflow-hidden rounded-2xl shadow-md">
                 <img
                     src="../images/travel-main.jpg"
                     alt="나의 여행 스타일 테스트 대표 이미지"
-                    class="w-full h-48 sm:h-56 object-cover rounded-2xl"
+                    class="w-full aspect-[4/3] object-cover rounded-2xl transition-transform duration-500 hover:scale-105"
                 >
-
             </div>
 
-            
-            <!-- 테스트 시작 버튼 -->
-            <button onclick="startTest()" class="w-full py-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold rounded-xl shadow-lg hover:from-orange-600 hover:to-amber-600 transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-lg">
-                테스트 시작
-            </button>
-            
-<!-- 개발자용 랜덤 결과 바로가기 -->
-<button
-    type="button"
-    onclick="showRandomTravelResult()"
-    class="w-full mt-3 py-3 border-2 border-dashed border-orange-300 text-orange-600 font-bold rounded-xl hover:bg-orange-50 transition-all"
->
-    🛠️ 개발자용: 랜덤 결과 보기
-</button>
-
+            <!-- 텍스트 및 시작 버튼 영역 -->
+            <div class="w-full md:w-1/2 flex flex-col items-center md:items-start">
+                <span class="text-xs sm:text-sm font-bold text-orange-600 bg-orange-50 px-3.5 py-1.5 rounded-full mb-3">
+                    ✈️ 국내 여행 성향 분석
+                </span>
+                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-3 leading-tight break-keep">
+                    나의 여행 취향 찾기
+                </h1>
+                <p class="text-sm sm:text-base text-slate-500 mb-8 leading-relaxed break-keep">
+                    나는 어떤 여행자일까?<br>
+                    18개의 질문으로 나만의 여행 스타일을 알아보세요.
+                </p>
+                
+                <!-- 테스트 시작 버튼 -->
+                <button onclick="startTest()" class="w-full min-h-[52px] py-3.5 px-6 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold rounded-xl shadow-lg hover:from-orange-600 hover:to-amber-600 transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-base sm:text-lg">
+                    테스트 시작
+                </button>
+                
+                <!-- 개발자용 랜덤 결과 바로가기 -->
+                <button
+                    type="button"
+                    onclick="showRandomTravelResult()"
+                    class="w-full min-h-[46px] mt-3 py-2.5 px-6 border-2 border-dashed border-orange-300 text-orange-600 font-bold rounded-xl hover:bg-orange-50 transition-all text-sm"
+                >
+                    🛠️ 개발자용: 랜덤 결과 보기
+                </button>
+            </div>
         </div>
 
         <!-- ==================== SCREEN 2: QUESTIONS ==================== -->
-        <div id="screen-question" class="hidden fade-in bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100 relative">
+        <div id="screen-question" class="hidden fade-in max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-100 relative">
             
             <!-- 진행률 표시 바 및 헤더 -->
-            <div class="mb-6">
-                <div class="flex justify-between items-center mb-2">
-                    <span id="q-topic-title" class="text-xs font-bold text-orange-600 bg-orange-50 px-3 py-1 rounded-full uppercase tracking-wider">[주제 타이틀]</span>
-                    <span id="q-progress-text" class="text-xs font-medium text-slate-400">1 / 18</span>
+            <div class="mb-6 sm:mb-8">
+                <div class="flex justify-between items-center mb-2.5">
+                    <span id="q-topic-title" class="text-xs sm:text-sm font-bold text-orange-600 bg-orange-50 px-3.5 py-1 rounded-full uppercase tracking-wider">[주제 타이틀]</span>
+                    <span id="q-progress-text" class="text-xs sm:text-sm font-semibold text-slate-400">1 / 18</span>
                 </div>
-                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
                     <div id="progress-bar" class="bg-orange-500 h-full transition-all duration-300" style="width: 5.5%;"></div>
                 </div>
             </div>
             
             <!-- 질문 문구 박스 -->
-            <div class="bg-slate-50 border border-slate-100 rounded-2xl p-6 sm:p-8 min-h-[140px] flex items-center justify-center text-center mb-8 shadow-sm">
-                <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+            <div class="bg-slate-50 border border-slate-100 rounded-2xl p-6 sm:p-10 min-h-[150px] sm:min-h-[180px] flex items-center justify-center text-center mb-8 sm:mb-10 shadow-sm">
+                <h2 id="question-text" class="text-lg sm:text-xl lg:text-2xl font-bold text-slate-800 leading-relaxed break-keep">
                     "[여기에 1번 질문을 입력하세요]"
                 </h2>
             </div>
             
             <!-- 5점 척도 선택지 버튼 영역 -->
-            <div id="options-container" class="grid grid-cols-5 gap-2 sm:gap-4 mb-8">
+            <div id="options-container" class="grid grid-cols-5 gap-1.5 sm:gap-4 mb-2">
                 <!-- 동적 렌더링 -->
             </div>
             
         </div>
 
         <!-- ==================== SCREEN 3: RESULT ==================== -->
-        <div id="screen-result" class="hidden fade-in bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100 relative overflow-hidden">
+        <div id="screen-result" class="hidden fade-in bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-100 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-orange-500 to-amber-500"></div>
             
             <!-- 성격 유형 제목 영역 -->
-            <div class="text-center mb-6">
-                <span class="text-xs font-bold text-orange-600 bg-orange-50 px-3 py-1 rounded-full uppercase tracking-wider">나의 여행 스타일</span>
-                <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">[성격 유형 네이밍 1]</h2>
+            <div class="text-center mb-8">
+                <span class="text-xs sm:text-sm font-bold text-orange-600 bg-orange-50 px-3.5 py-1.5 rounded-full uppercase tracking-wider">나의 여행 스타일</span>
+                <h2 id="result-title" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-3 break-keep">[성격 유형 네이밍 1]</h2>
                 
                 <!-- 여행 스타일 알파벳 코드 -->
                 <div
                     id="result-type-code"
-                    class="inline-flex items-center justify-center mt-3 mb-1 px-5 py-2 rounded-full bg-orange-100 text-orange-700 text-lg font-extrabold tracking-widest"
+                    class="inline-flex items-center justify-center mt-3 mb-2 px-6 py-1.5 rounded-full bg-orange-100 text-orange-700 text-base sm:text-lg font-extrabold tracking-widest"
                 >
                     NEPFL
                 </div>
 
                 <p
-                id="result-type-description"
-                class="mt-3 mx-auto max-w-md rounded-xl border border-orange-100 bg-orange-50/70 px-4 py-3 text-sm sm:text-base leading-relaxed text-orange-900"
-            >
-                여행 유형 설명이 여기에 표시됩니다.
-            </p>
-    
-            </div>
-            
-            <!-- AI 팩폭 한마디 박스 -->
-            <div class="bg-amber-50 border border-amber-200/60 rounded-2xl p-4 sm:p-5 mb-6 text-center shadow-sm">
-                <div class="text-xs font-bold text-amber-800 mb-1">🤖 AI의 팩폭 한마디</div>
-                <p id="result-ai-comment" class="text-sm sm:text-base font-medium text-amber-900 italic">
-                    "[AI 팩폭 문구 1번을 입력하세요]"
+                    id="result-type-description"
+                    class="mt-3 mx-auto max-w-2xl rounded-2xl border border-orange-100 bg-orange-50/70 px-5 py-3.5 text-sm sm:text-base leading-relaxed text-orange-900 break-keep"
+                >
+                    여행 유형 설명이 여기에 표시됩니다.
                 </p>
             </div>
             
-            <!-- 맞춤 추천 여행지 카드 -->
-            <div class="bg-slate-50 border border-slate-200/60 rounded-2xl p-5 mb-6">
-                <div class="text-xs font-bold text-orange-600 mb-1">📍 36유형별 맞춤 지역 추천</div>
-                <div id="result-region" class="text-lg font-bold text-slate-800">추천 지역: [추천 지역 1번 입력]</div>
-            </div>
-            
-            
-            <!-- 스타일별 맞춤 체크리스트 -->
-            <div class="travel-checklist-card bg-slate-50 border border-slate-200/60 rounded-2xl p-5 mb-6">
-
-                <div class="flex items-center justify-between gap-3 mb-4">
-                    <div>
-                        <h3 class="text-sm font-bold text-slate-800">
-                            ☑️ 나의 여행 준비 체크리스트
-                        </h3>
-                        <p class="text-xs text-slate-500 mt-1">
-                            여행 스타일에 맞는 준비를 하나씩 완료해 보세요.
+            <!-- 반응형 결과 카드 그리드: 모바일 1열 / 태블릿·PC 2열 균형 배치 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6 items-stretch">
+                
+                <!-- 좌측 컬럼: AI 팩폭 + 추천 지역 카드 수직 배치 -->
+                <div class="flex flex-col gap-4 sm:gap-6">
+                    <!-- 카드 1: AI 팩폭 한마디 박스 -->
+                    <div class="flex-1 bg-amber-50 border border-amber-200/60 rounded-2xl p-5 sm:p-6 flex flex-col justify-center text-center shadow-sm">
+                        <div class="text-xs sm:text-sm font-bold text-amber-800 mb-2">🤖 AI의 팩폭 한마디</div>
+                        <p id="result-ai-comment" class="text-sm sm:text-base font-medium text-amber-900 italic leading-relaxed break-keep">
+                            "[AI 팩폭 문구 1번을 입력하세요]"
                         </p>
                     </div>
-                    <span id="checklist-count" class="text-sm font-bold text-orange-600 whitespace-nowrap">
-                        0 / 6
-                    </span>
-                </div>
-
-                <!-- 체크리스트 진행률 -->
-                <div class="mb-4">
-                    <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-                        <div
-                            id="checklist-progress-bar"
-                            class="checklist-progress-fill h-full bg-orange-500 rounded-full"
-                            style="width: 0%;"
-                        ></div>
+                    
+                    <!-- 카드 2: 맞춤 추천 여행지 카드 -->
+                    <div class="flex-1 bg-slate-50 border border-slate-200/60 rounded-2xl p-5 sm:p-6 flex flex-col justify-center shadow-sm">
+                        <div class="text-xs sm:text-sm font-bold text-orange-600 mb-2">📍 36유형별 맞춤 지역 추천</div>
+                        <div id="result-region" class="text-lg sm:text-xl font-bold text-slate-800 leading-snug break-keep">추천 지역: [추천 지역 1번 입력]</div>
                     </div>
-                    <p id="checklist-progress-text" class="text-xs text-slate-500 mt-2">
-                        아직 완료한 항목이 없어요.
-                    </p>
                 </div>
+                
+                <!-- 우측 컬럼: 스타일별 맞춤 체크리스트 -->
+                <div class="travel-checklist-card bg-slate-50 border border-slate-200/60 rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-3">
+                            <div>
+                                <h3 class="text-sm sm:text-base font-bold text-slate-800">
+                                    ☑️ 나의 여행 준비 체크리스트
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-1">
+                                    여행 스타일에 맞는 준비를 하나씩 완료해 보세요.
+                                </p>
+                            </div>
+                            <span id="checklist-count" class="text-sm font-bold text-orange-600 whitespace-nowrap">
+                                0 / 6
+                            </span>
+                        </div>
 
-                <!-- 체크리스트 항목 -->
-                <ul id="result-checklist" class="space-y-2 text-sm text-slate-600">
-                    <!-- JavaScript에서 체크박스 항목을 표시 -->
-                </ul>
+                        <!-- 체크리스트 진행률 -->
+                        <div class="mb-4">
+                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div
+                                    id="checklist-progress-bar"
+                                    class="checklist-progress-fill h-full bg-orange-500 rounded-full"
+                                    style="width: 0%;"
+                                ></div>
+                            </div>
+                            <p id="checklist-progress-text" class="text-xs text-slate-500 mt-2">
+                                아직 완료한 항목이 없어요.
+                            </p>
+                        </div>
 
-                <!-- 체크리스트 버튼 -->
-                <div class="grid grid-cols-2 gap-2 mt-5">
-                    <button
-                        id="checklist-reset-btn"
-                        type="button"
-                        class="checklist-action-btn"
-                    >
-                        ↻ 체크 초기화
-                    </button>
+                        <!-- 체크리스트 항목 -->
+                        <ul id="result-checklist" class="space-y-2.5 text-sm text-slate-600">
+                            <!-- JavaScript에서 체크박스 항목을 표시 -->
+                        </ul>
+                    </div>
 
-                    <button
-                        id="checklist-copy-btn"
-                        type="button"
-                        class="checklist-action-btn"
-                    >
-                        📋 목록 복사
-                    </button>
+                    <!-- 체크리스트 버튼 -->
+                    <div class="grid grid-cols-2 gap-2.5 mt-5 pt-3 border-t border-slate-200/60">
+                        <button
+                            id="checklist-reset-btn"
+                            type="button"
+                            class="checklist-action-btn min-h-[42px] py-2 px-3 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors"
+                        >
+                            ↻ 체크 초기화
+                        </button>
+
+                        <button
+                            id="checklist-copy-btn"
+                            type="button"
+                            class="checklist-action-btn min-h-[42px] py-2 px-3 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors"
+                        >
+                            📋 목록 복사
+                        </button>
+                    </div>
                 </div>
 
             </div>
 
-            
+            <!-- ==================== 예상 여행 비용 계산기 (1박 2일 기준) ==================== -->
+            <div class="bg-slate-50 border border-slate-200/60 rounded-2xl p-5 sm:p-6 mb-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-200/80">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 bg-orange-100/80 px-2.5 py-1 rounded-full mb-1.5">
+                            💰 여행 경비 시뮬레이터 (1박 2일 기준)
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-800">
+                            인원수별 예상 여행 비용 계산
+                        </h3>
+                    </div>
+
+                    <!-- 인원수 선택 버튼 그룹 -->
+                    <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 self-start sm:self-auto" role="group" aria-label="여행 인원수 선택">
+                        <button type="button" onclick="updateTravelCost(1)" data-people="1" class="people-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition-all bg-orange-500 text-white shadow-sm">
+                            1명
+                        </button>
+                        <button type="button" onclick="updateTravelCost(2)" data-people="2" class="people-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:bg-slate-100">
+                            2명
+                        </button>
+                        <button type="button" onclick="updateTravelCost(3)" data-people="3" class="people-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:bg-slate-100">
+                            3명
+                        </button>
+                        <button type="button" onclick="updateTravelCost(4)" data-people="4" class="people-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:bg-slate-100">
+                            4명
+                        </button>
+                        <button type="button" onclick="updateTravelCost(5)" data-people="5" class="people-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:bg-slate-100">
+                            5명
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 항목별 상세 내역 (고정/분담 비용 vs 인원 비례 비용 구분) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-5">
+                    <!-- 교통비 (분담/고정 비용) -->
+                    <div class="bg-white rounded-xl p-3.5 border border-slate-200/70 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-slate-500">🚗 교통비</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-50 text-blue-600">고정/분담</span>
+                        </div>
+                        <div id="cost-transport" class="text-sm sm:text-base font-extrabold text-slate-800 mt-1">60,000원</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">차량/유류비 인원 분담</div>
+                    </div>
+
+                    <!-- 숙박비 (분담/고정 비용) -->
+                    <div class="bg-white rounded-xl p-3.5 border border-slate-200/70 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-slate-500">🏨 숙박비</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-50 text-blue-600">객실 분담</span>
+                        </div>
+                        <div id="cost-accommodation" class="text-sm sm:text-base font-extrabold text-slate-800 mt-1">120,000원</div>
+                        <div id="cost-accommodation-note" class="text-[11px] text-slate-400 mt-0.5">1객실 기준 (최대 4인)</div>
+                    </div>
+
+                    <!-- 식비 (인원 비례 증가) -->
+                    <div class="bg-white rounded-xl p-3.5 border border-slate-200/70 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-slate-500">🍽️ 식비</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-orange-50 text-orange-600">인원 비례</span>
+                        </div>
+                        <div id="cost-food" class="text-sm sm:text-base font-extrabold text-slate-800 mt-1">70,000원</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">1인당 70,000원 × 인원</div>
+                    </div>
+
+                    <!-- 관광지 입장료 (인원 비례 증가) -->
+                    <div class="bg-white rounded-xl p-3.5 border border-slate-200/70 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-slate-500">🎟️ 관광 입장료</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-orange-50 text-orange-600">인원 비례</span>
+                        </div>
+                        <div id="cost-ticket" class="text-sm sm:text-base font-extrabold text-slate-800 mt-1">20,000원</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">1인당 20,000원 × 인원</div>
+                    </div>
+
+                    <!-- 기타 비용 (인원 비례 증가) -->
+                    <div class="bg-white rounded-xl p-3.5 border border-slate-200/70 flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-slate-500">☕ 기타 비용</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-orange-50 text-orange-600">인원 비례</span>
+                        </div>
+                        <div id="cost-etc" class="text-sm sm:text-base font-extrabold text-slate-800 mt-1">30,000원</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">카페·간식 등 1인당 3만원</div>
+                    </div>
+                </div>
+
+                <!-- 총 예상 비용 및 1인당 예상 비용 요약 박스 -->
+                <div class="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200/70 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-center sm:text-left">
+                        <span id="cost-summary-label" class="text-xs sm:text-sm font-bold text-orange-800">총 1명 예상 여행 경비</span>
+                        <div id="cost-total-amount" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">
+                            300,000원
+                        </div>
+                    </div>
+                    <div class="h-px w-full sm:h-10 sm:w-px bg-orange-200/80"></div>
+                    <div class="text-center sm:text-right">
+                        <span class="text-xs sm:text-sm font-bold text-orange-700">1인당 부담 예상 금액</span>
+                        <div id="cost-per-person-amount" class="text-xl sm:text-2xl font-extrabold text-orange-600 mt-0.5">
+                            300,000원
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 예상 비용 안내 문구 -->
+                <p class="text-[11px] sm:text-xs text-slate-400 mt-3 text-center sm:text-right break-keep">
+                    ※ 위 금액은 1박 2일 국내 여행 평균 시세를 바탕으로 산출된 <strong>참고용 예상 금액</strong>이며, 실제 예약 시기 및 현지 물가에 따라 달라질 수 있습니다.
+                </p>
+            </div>
+
             <!-- 다시하기 버튼 -->
-            <button onclick="restartTest()" class="w-full py-3.5 bg-slate-900 text-white font-bold rounded-xl hover:bg-slate-800 transition-all shadow-md">
-                테스트 다시하기
-            </button>
+            <div class="max-w-sm mx-auto">
+                <button onclick="restartTest()" class="w-full min-h-[50px] py-3.5 px-6 bg-slate-900 text-white text-base font-bold rounded-xl hover:bg-slate-800 transition-all shadow-md">
+                    테스트 다시하기
+                </button>
+            </div>
         </div>
 
     </div>
 
-       <script>
+    <script>
         // 1. [질문 수정 영역]
         const questionsData = [
             { topic: "주제 1. 주제명 (1/3)", q: "[여기에 1번 질문을 입력하세요]" },
@@ -253,6 +371,15 @@
             "[추천 지역 11번 입력]"
         ];
 
+        // 5. [예상 여행 비용 기준표 (1박 2일 기준 - 자유롭게 금액 수정 가능)]
+        const travelCostConfig = {
+            fixedTransport: 60000,      // 교통비 (자차 유류비/렌트 등 고정·분담 비용)
+            roomBasePrice: 120000,      // 숙박비 (1객실 기준, 4인 초과 시 객실 추가)
+            perPersonFood: 70000,       // 식비 (1인당)
+            perPersonTicket: 20000,     // 관광지 입장료 (1인당)
+            perPersonEtc: 30000         // 기타 비용 (1인당 카페/간식/기념품)
+        };
+
         const optionLabels = [
             { score: 5, label: "매우 그렇다", sub: "(5점)" },
             { score: 4, label: "그렇다", sub: "(4점)" },
@@ -306,22 +433,22 @@
                 const isSelected = selectedScore === opt.score;
                 
                 const btn = document.createElement('button');
-                btn.className = 'flex flex-col items-center group focus:outline-none transition-all';
+                btn.className = 'flex flex-col items-center justify-start py-2 px-0.5 sm:p-2 min-h-[84px] rounded-xl group focus:outline-none transition-all';
                 btn.onclick = () => answerQuestion(opt.score);
 
                 const circleClass = isSelected
-                    ? 'w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-orange-500 bg-orange-500 flex items-center justify-center shadow-lg text-white scale-110 transition-all duration-200'
-                    : 'w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-slate-300 bg-white group-hover:border-orange-400 group-hover:bg-orange-50 flex items-center justify-center transition-all shadow-sm';
+                    ? 'w-11 h-11 sm:w-14 sm:h-14 rounded-full border-2 border-orange-500 bg-orange-500 flex items-center justify-center shadow-lg text-white scale-110 transition-all duration-200'
+                    : 'w-11 h-11 sm:w-14 sm:h-14 rounded-full border-2 border-slate-300 bg-white group-hover:border-orange-400 group-hover:bg-orange-50 flex items-center justify-center transition-all shadow-sm';
 
                 const checkIcon = isSelected 
-                    ? `<svg class="w-6 h-6 flex items-center justify-center text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
+                    ? `<svg class="w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
                     : '';
 
                 btn.innerHTML = `
                     <div class="${circleClass}">
                         ${checkIcon}
                     </div>
-                    <span class="text-xs sm:text-sm ${isSelected ? 'font-bold text-orange-600' : 'font-semibold text-slate-700'} mt-2">${opt.label}</span>
+                    <span class="text-[11px] sm:text-sm leading-tight text-center break-keep ${isSelected ? 'font-bold text-orange-600' : 'font-semibold text-slate-700'} mt-2">${opt.label}</span>
                     <span class="text-[10px] sm:text-xs text-slate-400 mt-0.5">${opt.sub}</span>
                 `;
 
@@ -351,6 +478,44 @@
             }, 250);
         }
 
+        function updateTravelCost(peopleCount) {
+            // 버튼 활성화 스타일 업데이트
+            document.querySelectorAll('.people-btn').forEach(btn => {
+                const count = Number(btn.getAttribute('data-people'));
+                if (count === peopleCount) {
+                    btn.className = 'people-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition-all bg-orange-500 text-white shadow-sm';
+                } else {
+                    btn.className = 'people-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:bg-slate-100';
+                }
+            });
+
+            // 1. 고정 및 분담 비용 계산
+            const transportCost = travelCostConfig.fixedTransport;
+            const roomCount = Math.ceil(peopleCount / 4); // 최대 4인 1실 기준
+            const accommodationCost = travelCostConfig.roomBasePrice * roomCount;
+
+            // 2. 인원수에 비례하여 증가하는 비용 계산
+            const foodCost = travelCostConfig.perPersonFood * peopleCount;
+            const ticketCost = travelCostConfig.perPersonTicket * peopleCount;
+            const etcCost = travelCostConfig.perPersonEtc * peopleCount;
+
+            // 3. 총합 및 1인당 비용 계산
+            const totalCost = transportCost + accommodationCost + foodCost + ticketCost + etcCost;
+            const perPersonCost = Math.round(totalCost / peopleCount);
+
+            // 화면 반영
+            document.getElementById('cost-transport').textContent = `${transportCost.toLocaleString()}원`;
+            document.getElementById('cost-accommodation').textContent = `${accommodationCost.toLocaleString()}원`;
+            document.getElementById('cost-accommodation-note').textContent = `${roomCount}객실 기준 (1실 최대 4인)`;
+            document.getElementById('cost-food').textContent = `${foodCost.toLocaleString()}원`;
+            document.getElementById('cost-ticket').textContent = `${ticketCost.toLocaleString()}원`;
+            document.getElementById('cost-etc').textContent = `${etcCost.toLocaleString()}원`;
+
+            document.getElementById('cost-summary-label').textContent = `총 ${peopleCount}명 예상 여행 경비`;
+            document.getElementById('cost-total-amount').textContent = `${totalCost.toLocaleString()}원`;
+            document.getElementById('cost-per-person-amount').textContent = `${perPersonCost.toLocaleString()}원`;
+        }
+
         function showResult() {
             screenQuestion.classList.add('hidden');
             screenResult.classList.remove('hidden');
@@ -376,6 +541,9 @@
 
             const regionIndex = totalScore % regionsData.length;
             document.getElementById('result-region').textContent = `추천 지역: ${regionsData[regionIndex]}`;
+
+            // 초기 1인 기준 예상 비용 계산 초기화
+            updateTravelCost(1);
         }
 
         function restartTest() {
@@ -385,9 +553,6 @@
     </script>
 
     <script src="../js/script.js"></script>
-
-
-
 
 </body>
 </html>
