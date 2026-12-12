@@ -110,7 +110,7 @@
             </div>
             
             <!-- 반응형 결과 카드 그리드: 모바일 1열 / 태블릿·PC 2열 균형 배치 -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-8 items-stretch">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6 items-stretch">
                 
                 <!-- 좌측 컬럼: AI 팩폭 + 추천 지역 카드 수직 배치 -->
                 <div class="flex flex-col gap-4 sm:gap-6">
@@ -188,6 +188,114 @@
 
             </div>
 
+            <!-- ==================== 예상 여행 비용 계산기 (1박 2일 기준) ==================== -->
+            <div class="bg-slate-50 border border-slate-200/60 rounded-2xl p-5 sm:p-6 mb-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-200/80">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 bg-orange-100/80 px-2.5 py-1 rounded-full mb-1.5">
+                            💰 여행 경비 시뮬레이터 (1박 2일 기준)
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-800">
+                            인원수별 예상 여행 비용 계산
+                        </h3>
+                    </div>
+
+                    <!-- 인원수 선택 버튼 그룹 -->
+                    <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 self-start sm:self-auto" role="group" aria-label="여행 인원수 선택">
+                        <button type="button" onclick="updateTravelCost(1)" data-people="1" class="people-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition-all bg-orange-500 text-white shadow-sm">
+                            1명
+                        </button>
+                        <button type="button" onclick="updateTravelCost(2)" data-people="2" class="people-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:bg-slate-100">
+                            2명
+                        </button>
+                        <button type="button" onclick="updateTravelCost(3)" data-people="3" class="people-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:bg-slate-100">
+                            3명
+                        </button>
+                        <button type="button" onclick="updateTravelCost(4)" data-people="4" class="people-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:bg-slate-100">
+                            4명
+                        </button>
+                        <button type="button" onclick="updateTravelCost(5)" data-people="5" class="people-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:bg-slate-100">
+                            5명
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 항목별 상세 내역 (고정/분담 비용 vs 인원 비례 비용 구분) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-5">
+                    <!-- 교통비 (분담/고정 비용) -->
+                    <div class="bg-white rounded-xl p-3.5 border border-slate-200/70 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-slate-500">🚗 교통비</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-50 text-blue-600">고정/분담</span>
+                        </div>
+                        <div id="cost-transport" class="text-sm sm:text-base font-extrabold text-slate-800 mt-1">60,000원</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">차량/유류비 인원 분담</div>
+                    </div>
+
+                    <!-- 숙박비 (분담/고정 비용) -->
+                    <div class="bg-white rounded-xl p-3.5 border border-slate-200/70 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-slate-500">🏨 숙박비</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-50 text-blue-600">객실 분담</span>
+                        </div>
+                        <div id="cost-accommodation" class="text-sm sm:text-base font-extrabold text-slate-800 mt-1">120,000원</div>
+                        <div id="cost-accommodation-note" class="text-[11px] text-slate-400 mt-0.5">1객실 기준 (최대 4인)</div>
+                    </div>
+
+                    <!-- 식비 (인원 비례 증가) -->
+                    <div class="bg-white rounded-xl p-3.5 border border-slate-200/70 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-slate-500">🍽️ 식비</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-orange-50 text-orange-600">인원 비례</span>
+                        </div>
+                        <div id="cost-food" class="text-sm sm:text-base font-extrabold text-slate-800 mt-1">70,000원</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">1인당 70,000원 × 인원</div>
+                    </div>
+
+                    <!-- 관광지 입장료 (인원 비례 증가) -->
+                    <div class="bg-white rounded-xl p-3.5 border border-slate-200/70 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-slate-500">🎟️ 관광 입장료</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-orange-50 text-orange-600">인원 비례</span>
+                        </div>
+                        <div id="cost-ticket" class="text-sm sm:text-base font-extrabold text-slate-800 mt-1">20,000원</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">1인당 20,000원 × 인원</div>
+                    </div>
+
+                    <!-- 기타 비용 (인원 비례 증가) -->
+                    <div class="bg-white rounded-xl p-3.5 border border-slate-200/70 flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-slate-500">☕ 기타 비용</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-orange-50 text-orange-600">인원 비례</span>
+                        </div>
+                        <div id="cost-etc" class="text-sm sm:text-base font-extrabold text-slate-800 mt-1">30,000원</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">카페·간식 등 1인당 3만원</div>
+                    </div>
+                </div>
+
+                <!-- 총 예상 비용 및 1인당 예상 비용 요약 박스 -->
+                <div class="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200/70 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-center sm:text-left">
+                        <span id="cost-summary-label" class="text-xs sm:text-sm font-bold text-orange-800">총 1명 예상 여행 경비</span>
+                        <div id="cost-total-amount" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">
+                            300,000원
+                        </div>
+                    </div>
+                    <div class="h-px w-full sm:h-10 sm:w-px bg-orange-200/80"></div>
+                    <div class="text-center sm:text-right">
+                        <span class="text-xs sm:text-sm font-bold text-orange-700">1인당 부담 예상 금액</span>
+                        <div id="cost-per-person-amount" class="text-xl sm:text-2xl font-extrabold text-orange-600 mt-0.5">
+                            300,000원
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 예상 비용 안내 문구 -->
+                <p class="text-[11px] sm:text-xs text-slate-400 mt-3 text-center sm:text-right break-keep">
+                    ※ 위 금액은 1박 2일 국내 여행 평균 시세를 바탕으로 산출된 <strong>참고용 예상 금액</strong>이며, 실제 예약 시기 및 현지 물가에 따라 달라질 수 있습니다.
+                </p>
+            </div>
+
             <!-- 다시하기 버튼 -->
             <div class="max-w-sm mx-auto">
                 <button onclick="restartTest()" class="w-full min-h-[50px] py-3.5 px-6 bg-slate-900 text-white text-base font-bold rounded-xl hover:bg-slate-800 transition-all shadow-md">
@@ -262,6 +370,15 @@
             "[추천 지역 10번 입력]", 
             "[추천 지역 11번 입력]"
         ];
+
+        // 5. [예상 여행 비용 기준표 (1박 2일 기준 - 자유롭게 금액 수정 가능)]
+        const travelCostConfig = {
+            fixedTransport: 60000,      // 교통비 (자차 유류비/렌트 등 고정·분담 비용)
+            roomBasePrice: 120000,      // 숙박비 (1객실 기준, 4인 초과 시 객실 추가)
+            perPersonFood: 70000,       // 식비 (1인당)
+            perPersonTicket: 20000,     // 관광지 입장료 (1인당)
+            perPersonEtc: 30000         // 기타 비용 (1인당 카페/간식/기념품)
+        };
 
         const optionLabels = [
             { score: 5, label: "매우 그렇다", sub: "(5점)" },
@@ -361,6 +478,44 @@
             }, 250);
         }
 
+        function updateTravelCost(peopleCount) {
+            // 버튼 활성화 스타일 업데이트
+            document.querySelectorAll('.people-btn').forEach(btn => {
+                const count = Number(btn.getAttribute('data-people'));
+                if (count === peopleCount) {
+                    btn.className = 'people-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition-all bg-orange-500 text-white shadow-sm';
+                } else {
+                    btn.className = 'people-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:bg-slate-100';
+                }
+            });
+
+            // 1. 고정 및 분담 비용 계산
+            const transportCost = travelCostConfig.fixedTransport;
+            const roomCount = Math.ceil(peopleCount / 4); // 최대 4인 1실 기준
+            const accommodationCost = travelCostConfig.roomBasePrice * roomCount;
+
+            // 2. 인원수에 비례하여 증가하는 비용 계산
+            const foodCost = travelCostConfig.perPersonFood * peopleCount;
+            const ticketCost = travelCostConfig.perPersonTicket * peopleCount;
+            const etcCost = travelCostConfig.perPersonEtc * peopleCount;
+
+            // 3. 총합 및 1인당 비용 계산
+            const totalCost = transportCost + accommodationCost + foodCost + ticketCost + etcCost;
+            const perPersonCost = Math.round(totalCost / peopleCount);
+
+            // 화면 반영
+            document.getElementById('cost-transport').textContent = `${transportCost.toLocaleString()}원`;
+            document.getElementById('cost-accommodation').textContent = `${accommodationCost.toLocaleString()}원`;
+            document.getElementById('cost-accommodation-note').textContent = `${roomCount}객실 기준 (1실 최대 4인)`;
+            document.getElementById('cost-food').textContent = `${foodCost.toLocaleString()}원`;
+            document.getElementById('cost-ticket').textContent = `${ticketCost.toLocaleString()}원`;
+            document.getElementById('cost-etc').textContent = `${etcCost.toLocaleString()}원`;
+
+            document.getElementById('cost-summary-label').textContent = `총 ${peopleCount}명 예상 여행 경비`;
+            document.getElementById('cost-total-amount').textContent = `${totalCost.toLocaleString()}원`;
+            document.getElementById('cost-per-person-amount').textContent = `${perPersonCost.toLocaleString()}원`;
+        }
+
         function showResult() {
             screenQuestion.classList.add('hidden');
             screenResult.classList.remove('hidden');
@@ -386,6 +541,9 @@
 
             const regionIndex = totalScore % regionsData.length;
             document.getElementById('result-region').textContent = `추천 지역: ${regionsData[regionIndex]}`;
+
+            // 초기 1인 기준 예상 비용 계산 초기화
+            updateTravelCost(1);
         }
 
         function restartTest() {
