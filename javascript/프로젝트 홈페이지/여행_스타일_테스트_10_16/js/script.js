@@ -513,7 +513,7 @@
             "사교적 도심 문화가": { region: "서울", attraction: "여의도 한강공원" },
             "차분한 산사 휴식가": { region: "충청", attraction: "공주 마곡사" },
             "차분한 정원 산책가": { region: "순천", attraction: "순천 문화의거리" },
-            "차분한 고택 탐방가": { region: "전주", attraction: "전주 경기전 대나무숲" },
+            "차분한 고택 탐방가": { region: "전주", attraction: "전주 경기전 대나무숲",  mapQuery: "전주 경기전" },
             "전통 문화 미식가": { region: "전주", attraction: "전주 전통술박물관" },
             "전통 유적 탐험가": { region: "경주", attraction: "불국사" },
             "로컬 역사 미식가": { region: "충청", attraction: "부여 낙화암" },
@@ -530,7 +530,7 @@
 
         return {
             text: `${recommendation.region} | 대표 관광지: ${recommendation.attraction}`,
-            query: `${recommendation.region} ${recommendation.attraction}`
+            query: recommendation.mapQuery || `${recommendation.region} ${recommendation.attraction}`
         };
     }
 
@@ -561,6 +561,13 @@
         // 추천 지역 표시 및 카카오맵 바로가기 버튼 동적 연동
         const regionInfo = buildRegionRecommendation(type);
         byId("result-region").textContent = `추천 지역: ${regionInfo.text}`;
+
+        // 즐겨찾기 기능에 추천 관광지 정보 전달
+        document.dispatchEvent(
+            new CustomEvent("travel:recommendation", {
+                detail: regionInfo
+            })
+        );
 
         const kakaoMapBtn = byId("kakao-map-btn");
         if (kakaoMapBtn) {
@@ -707,4 +714,477 @@
     window.showResult = displayTravelResult;
     window.restartTest = resetTravelTest;
     window.showRandomTravelResult = showRandomTravelResult;
+})();
+/* ========================================
+   화면 테마 설정 및 자동 저장
+======================================== */
+
+(() => {
+    "use strict";
+
+    const settingsButton =
+        document.getElementById("display-settings-btn");
+
+    const settingsMenu =
+        document.getElementById("display-settings-menu");
+
+    const settingsArea =
+        document.getElementById("display-settings");
+
+    const themeButtons =
+        document.querySelectorAll(
+            "#display-settings-menu [data-travel-theme]"
+        );
+
+    const storageKey = "travelDisplayTheme";
+
+    const validThemes = ["light", "comfort", "dark"];
+
+    // 화면 설정 요소가 없는 페이지에서는 실행하지 않음
+    if (!settingsButton || !settingsMenu || !settingsArea) {
+        return;
+    }
+
+    // 설정 메뉴 열기 및 닫기
+    function toggleSettingsMenu(isOpen) {
+        settingsMenu.hidden = !isOpen;
+
+        settingsButton.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+    }
+
+    settingsButton.addEventListener("click", () => {
+        toggleSettingsMenu(settingsMenu.hidden);
+    });
+
+    // 화면 테마 적용
+    function applyTravelTheme(theme) {
+
+        // 잘못된 설정값 방지
+        if (!validThemes.includes(theme)) {
+            theme = "light";
+        }
+
+        // body에 테마 정보 적용
+        document.body.dataset.travelTheme = theme;
+
+        // 선택된 버튼 표시
+        themeButtons.forEach(button => {
+
+            const isActive =
+                button.dataset.travelTheme === theme;
+
+            button.classList.toggle(
+                "is-active",
+                isActive
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(isActive)
+            );
+        });
+
+        // 선택한 테마 저장
+        try {
+            localStorage.setItem(storageKey, theme);
+        } catch (error) {
+            console.warn("화면 테마 저장 실패:", error);
+        }
+    }
+
+    // 테마 선택 버튼 연결
+    themeButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            applyTravelTheme(
+                button.dataset.travelTheme
+            );
+
+            toggleSettingsMenu(false);
+
+            settingsButton.focus();
+        });
+    });
+
+    // 설정 메뉴 바깥 클릭 시 닫기
+    document.addEventListener("click", event => {
+
+        if (!settingsArea.contains(event.target)) {
+            toggleSettingsMenu(false);
+        }
+    });
+
+    // ESC 키로 메뉴 닫기
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" &&
+            !settingsMenu.hidden) {
+
+            toggleSettingsMenu(false);
+            settingsButton.focus();
+        }
+    });
+
+    // 이전에 저장한 테마 불러오기
+    let savedTheme = "light";
+
+    try {
+        savedTheme =
+            localStorage.getItem(storageKey) || "light";
+
+    } catch (error) {
+        console.warn("화면 테마 불러오기 실패:", error);
+    }
+
+    // 웹사이트 접속 시 테마 적용
+    applyTravelTheme(savedTheme);
+
+})();
+/* ========================================
+   관광지 즐겨찾기 기능
+======================================== */
+
+(() => {
+
+    "use strict";
+
+    const byId = id => document.getElementById(id);
+
+    const favoritesArea = byId("travel-favorites");
+    const openBtn = byId("favorites-open-btn");
+    const closeBtn = byId("favorites-close-btn");
+    const panel = byId("favorites-panel");
+    const list = byId("favorites-list");
+    const empty = byId("favorites-empty");
+    const count = byId("favorites-count");
+    const summary = byId("favorites-summary");
+
+    const addBtn = byId("favorite-add-btn");
+    const starIcon = byId("favorite-star-icon");
+    const addText = byId("favorite-add-text");
+    const statusMessage = byId("favorite-status-message");
+
+    const storageKey = "travelFavorites";
+
+    // 필요한 HTML 요소가 없으면 실행하지 않음
+    if ([
+        favoritesArea, openBtn, closeBtn, panel,
+        list, empty, count, summary, addBtn,
+        starIcon, addText, statusMessage
+    ].some(element => !element)) {
+        return;
+    }
+
+    let favorites = [];
+    let currentPlace = null;
+
+    // 저장된 즐겨찾기 불러오기
+    try {
+
+        const saved = JSON.parse(
+            localStorage.getItem(storageKey) || "[]"
+        );
+
+        if (Array.isArray(saved)) {
+
+            favorites = saved.filter(item =>
+                item &&
+                typeof item.id === "string" &&
+                typeof item.name === "string" &&
+                typeof item.region === "string" &&
+                typeof item.query === "string"
+            );
+
+        }
+
+    } catch (error) {
+
+        console.warn("즐겨찾기 불러오기 실패:", error);
+
+    }
+
+    // 즐겨찾기 자동 저장
+    function saveFavorites() {
+
+        try {
+
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify(favorites)
+            );
+
+            return true;
+
+        } catch (error) {
+
+            console.warn("즐겨찾기 저장 실패:", error);
+
+            return false;
+
+        }
+
+    }
+
+    // 즐겨찾기 목록 열기 및 닫기
+    function togglePanel(isOpen) {
+
+        panel.hidden = !isOpen;
+
+        openBtn.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+    }
+
+    openBtn.addEventListener("click", () => {
+
+        togglePanel(panel.hidden);
+
+    });
+
+    closeBtn.addEventListener("click", () => {
+
+        togglePanel(false);
+        openBtn.focus();
+
+    });
+
+    // 목록 바깥 클릭 시 닫기
+    document.addEventListener("click", event => {
+
+        if (!favoritesArea.contains(event.target)) {
+
+            togglePanel(false);
+
+        }
+
+    });
+
+    // ESC 키로 목록 닫기
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" && !panel.hidden) {
+
+            togglePanel(false);
+            openBtn.focus();
+
+        }
+
+    });
+
+    // 현재 관광지의 저장 여부 확인
+    function isCurrentPlaceSaved() {
+
+        if (!currentPlace) return false;
+
+        return favorites.some(
+            item => item.id === currentPlace.id
+        );
+
+    }
+
+    // 즐겨찾기 추가 버튼 상태 변경
+    function updateAddButton() {
+
+        addBtn.disabled = !currentPlace;
+
+        const isSaved = isCurrentPlaceSaved();
+
+        starIcon.textContent = isSaved ? "★" : "☆";
+
+        addText.textContent = isSaved
+            ? "즐겨찾기 저장 완료"
+            : "즐겨찾기 추가";
+
+        addBtn.classList.toggle(
+            "is-saved",
+            isSaved
+        );
+
+        addBtn.setAttribute(
+            "aria-pressed",
+            String(isSaved)
+        );
+
+    }
+
+    // 즐겨찾기 목록 표시
+    function renderFavorites() {
+
+        count.textContent = favorites.length;
+
+        summary.textContent =
+            `저장된 관광지 ${favorites.length}개`;
+
+        list.replaceChildren();
+
+        empty.hidden = favorites.length !== 0;
+
+        favorites.forEach(place => {
+
+            const item = document.createElement("li");
+            item.className = "favorite-item";
+
+            // 관광지 이름
+            const title = document.createElement("h4");
+            title.className = "favorite-item-title";
+            title.textContent = place.name;
+
+            // 추천 지역
+            const region = document.createElement("p");
+            region.className = "favorite-item-region";
+            region.textContent =
+                `추천 지역: ${place.region}`;
+
+            // 버튼 영역
+            const actions = document.createElement("div");
+            actions.className = "favorite-item-actions";
+
+            // 카카오맵 연결
+            const mapBtn = document.createElement("a");
+
+            mapBtn.className = "favorite-map-btn";
+            mapBtn.textContent = "📍 지도 보기";
+
+            mapBtn.href =
+                "https://map.kakao.com/?q=" +
+                encodeURIComponent(place.query);
+
+            mapBtn.target = "_blank";
+            mapBtn.rel = "noopener noreferrer";
+
+            // 삭제 버튼
+            const deleteBtn =
+                document.createElement("button");
+
+            deleteBtn.type = "button";
+            deleteBtn.className = "favorite-delete-btn";
+            deleteBtn.textContent = "삭제";
+
+            deleteBtn.setAttribute(
+                "aria-label",
+                `${place.name} 즐겨찾기 삭제`
+            );
+
+            deleteBtn.addEventListener("click", () => {
+
+                favorites = favorites.filter(
+                    item => item.id !== place.id
+                );
+
+                const stored = saveFavorites();
+
+                renderFavorites();
+                updateAddButton();
+
+                statusMessage.textContent = stored
+                    ? "즐겨찾기에서 삭제했습니다."
+                    : "삭제했지만 자동 저장에 실패했습니다.";
+
+                if (!stored) {
+                    alert("즐겨찾기 변경 사항을 브라우저에 저장하지 못했습니다.");
+                }
+
+            });
+
+            actions.append(mapBtn, deleteBtn);
+            item.append(title, region, actions);
+            list.appendChild(item);
+
+        });
+
+    }
+
+    // 추천 관광지 정보 받기
+    document.addEventListener(
+        "travel:recommendation",
+        event => {
+
+            const info = event.detail;
+
+            currentPlace = null;
+            statusMessage.textContent = "";
+
+            if (info && typeof info.text === "string") {
+
+                const separator = " | 대표 관광지: ";
+
+                const parts = info.text.split(separator);
+
+                if (parts.length === 2) {
+
+                    const region = parts[0].trim();
+                    const name = parts[1].trim();
+
+                    if (region && name) {
+
+                        currentPlace = {
+
+                            id: `${region}|${name}`,
+
+                            region: region,
+
+                            name: name,
+
+                            query:
+                                typeof info.query === "string"
+                                    ? info.query
+                                    : `${region} ${name}`
+
+                        };
+
+                    }
+
+                }
+
+            }
+
+            updateAddButton();
+
+        }
+    );
+
+    // 즐겨찾기 추가 및 저장 취소
+    addBtn.addEventListener("click", () => {
+
+        if (!currentPlace) return;
+
+        let message;
+
+        if (isCurrentPlaceSaved()) {
+
+            favorites = favorites.filter(
+                item => item.id !== currentPlace.id
+            );
+
+            message = "즐겨찾기에서 삭제했습니다.";
+
+        } else {
+
+            favorites.push({ ...currentPlace });
+
+            message = "즐겨찾기에 저장했습니다.";
+
+        }
+
+        const stored = saveFavorites();
+
+        statusMessage.textContent = stored
+            ? message
+            : message + " 단, 자동 저장에 실패했습니다.";
+
+        updateAddButton();
+        renderFavorites();
+
+    });
+
+    // 최초 화면 초기화
+    renderFavorites();
+    updateAddButton();
+
 })();

@@ -12,14 +12,100 @@
 
 <body class="min-h-screen overflow-x-hidden flex flex-col items-center justify-center py-8 sm:py-12 lg:py-16 px-4 sm:px-8 bg-slate-50">
 
-    <div id="app" class="w-full max-w-lg md:max-w-3xl lg:max-w-4xl mx-auto">
+    <!-- ========================================
+     즐겨찾기 버튼 및 목록창
+======================================== -->
+
+<div id="travel-favorites">
+
+    <!-- 즐겨찾기 목록 열기 버튼 -->
+    <button id="favorites-open-btn"
+            type="button"
+            aria-controls="favorites-panel"
+            aria-expanded="false">
+
+        ⭐ 즐겨찾기
+        (<span id="favorites-count">0</span>)
+
+    </button>
+
+    <!-- 즐겨찾기 목록창 -->
+    <div id="favorites-panel" hidden>
+
+        <!-- 목록창 제목 -->
+        <div class="favorites-header">
+
+            <h3>⭐ 나의 즐겨찾기</h3>
+
+            <button id="favorites-close-btn"
+                    type="button"
+                    aria-label="즐겨찾기 목록 닫기">
+                ✕
+            </button>
+
+        </div>
+
+        <!-- 저장된 관광지 개수 -->
+        <p id="favorites-summary">
+            저장된 관광지 0개
+        </p>
+
+        <!-- 저장된 관광지가 없을 경우 -->
+        <div id="favorites-empty">
+            <p>☆</p>
+            <p>아직 저장된 관광지가 없습니다.</p>
+            <p>마음에 드는 관광지를 저장해 보세요!</p>
+        </div>
+
+        <!-- 저장된 관광지 목록 -->
+        <ul id="favorites-list">
+
+            <!-- JavaScript에서 관광지 자동 추가 -->
+
+        </ul>
+
+    </div>
+
+</div>
+
+    <!-- 화면 설정 버튼 및 테마 선택 메뉴 -->
+<div id="display-settings">
+
+    <button id="display-settings-btn"
+            type="button"
+            aria-controls="display-settings-menu"
+            aria-expanded="false">
+        ⚙️ 화면 설정
+    </button>
+
+    <div id="display-settings-menu" hidden>
+
+        <h3>화면 테마 설정</h3>
+
+        <button type="button" data-travel-theme="light">
+            ☀️ 라이트 모드
+        </button>
+
+        <button type="button" data-travel-theme="comfort">
+            ☕ 눈 보호 모드
+        </button>
+
+        <button type="button" data-travel-theme="dark">
+            🌙 다크 모드
+        </button>
+
+    </div>
+
+</div>
+
+    <div id="app" class="w-full max-w-[1600px] mx-auto">
         
         <!-- ==================== SCREEN 1: INTRO ==================== -->
         <div id="screen-intro" class="fade-in bg-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl border border-slate-100 flex flex-col md:flex-row items-center gap-8 lg:gap-10 text-center md:text-left relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-orange-400 to-amber-500"></div>
             
             <!-- 대표 여행 이미지 -->
-            <div class="w-full md:w-1/2 shrink-0 overflow-hidden rounded-2xl shadow-md">
+           <div class="w-full md:w-[48%] shrink-0 overflow-hidden rounded-2xl shadow-md">
                 <img
                     src="../images/travel-main.jpg"
                     alt="나의 여행 스타일 테스트 대표 이미지"
@@ -28,7 +114,7 @@
             </div>
 
             <!-- 텍스트 및 시작 버튼 영역 -->
-            <div class="w-full md:w-1/2 flex flex-col items-center md:items-start">
+            <div class="w-full md:flex-1 min-w-0 flex flex-col items-center md:items-start">
                 <span class="text-xs sm:text-sm font-bold text-orange-600 bg-orange-50 px-3.5 py-1.5 rounded-full mb-3">
                     ✈️ 국내 여행 성향 분석
                 </span>
@@ -57,7 +143,7 @@
         </div>
 
         <!-- ==================== SCREEN 2: QUESTIONS ==================== -->
-        <div id="screen-question" class="hidden fade-in max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-100 relative">
+        <div id="screen-question" class="hidden fade-in w-full max-w-[1200px] mx-auto bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-100 relative">
             
             <!-- 진행률 표시 바 및 헤더 -->
             <div class="mb-6 sm:mb-8">
@@ -110,12 +196,12 @@
             </div>
             
             <!-- 반응형 결과 카드 그리드: 모바일 1열 / 태블릿·PC 2열 균형 배치 -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6 items-stretch">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6 items-start">
                 
                 <!-- 좌측 컬럼: AI 팩폭 + 추천 지역 카드 수직 배치 -->
                 <div class="flex flex-col gap-4 sm:gap-6">
                     <!-- 카드 1: AI 팩폭 한마디 박스 -->
-                    <div class="flex-1 bg-amber-50 border border-amber-200/60 rounded-2xl p-5 sm:p-6 flex flex-col justify-center text-center shadow-sm">
+                    <div class="bg-amber-50 border border-amber-200/60 rounded-2xl p-6 sm:p-8 flex flex-col justify-center text-center shadow-sm">
                         <div class="text-xs sm:text-sm font-bold text-amber-800 mb-2">🤖 AI의 팩폭 한마디</div>
                         <p id="result-ai-comment" class="text-sm sm:text-base font-medium text-amber-900 italic leading-relaxed break-keep">
                             "[AI 팩폭 문구 1번을 입력하세요]"
@@ -123,9 +209,29 @@
                     </div>
                     
                     <!-- 카드 2: 맞춤 추천 여행지 카드 -->
-                    <div class="flex-1 bg-slate-50 border border-slate-200/60 rounded-2xl p-5 sm:p-6 flex flex-col justify-center shadow-sm">
+                    <div class="bg-slate-50 border border-slate-200/60 rounded-2xl p-6 sm:p-8 flex flex-col justify-center shadow-sm">
                         <div class="text-xs sm:text-sm font-bold text-orange-600 mb-2">📍 36유형별 맞춤 지역 추천</div>
                         <div id="result-region" class="text-lg sm:text-xl font-bold text-slate-800 leading-snug break-keep">추천 지역: [추천 지역 1번 입력]</div>
+
+
+                        <!-- 관광지 즐겨찾기 추가 버튼 -->
+                        <button id="favorite-add-btn"
+                                type="button"
+                                aria-pressed="false"
+                                disabled>
+
+                          <span id="favorite-star-icon">☆</span>
+
+                          <span id="favorite-add-text">
+                            즐겨찾기 추가
+                          </span>
+
+                        </button>
+
+                        <!-- 즐겨찾기 상태 안내 -->
+                        <p id="favorite-status-message"
+                          role="status"
+                          aria-live="polite"></p>
                     </div>
                 </div>
                 
