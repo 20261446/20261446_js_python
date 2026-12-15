@@ -1,0 +1,1115 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Pretendard:wght@400;500;600;700;800&display=swap');
+
+/* 기본 화면 */
+
+*{
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Pretendard', sans-serif;
+background-color: #F7F7F4;
+color: #1E293B;
+font-size: 20px;
+line-height: 1.7;
+-webkit-font-smoothing: antialiased;
+word-break: keep-all;
+}
+
+/* 콘텐츠 화면 전환 애니메이션 */
+.fade-in {
+animation: fadeIn 0.4s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+from {
+opacity: 0;
+transform: translateY(10px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.scale-up {
+animation: scaleUp 0.3s ease-in-out forwards;
+}
+
+@keyframes scaleUp {
+from {
+transform: scale(0.97);
+opacity: 0;
+}
+to {
+transform: scale(1);
+opacity: 1;
+}
+}
+
+/* 주요 테스트 카드 */
+#screen-intro,
+#screen-question,
+#screen-result {
+width: 92%;
+max-width: 1400px;
+margin-left: auto;
+margin-right: auto;
+border-radius: 24px;
+box-shadow: 0 12px 36px rgba(30, 41, 59, 0.07);
+}
+
+/* 메인 제목 */
+#screen-intro h1 {
+font-family: 'Gowun Dodum', sans-serif;
+font-size: clamp(27px, 5vw, 33px);
+line-height: 1.5;
+letter-spacing: -0.04em;
+font-weight: 700;
+color: #45352D;
+}
+
+/* 질문 문구 */
+#question-text {
+font-size: clamp(18px, 3.5vw, 21px);
+line-height: 1.7;
+letter-spacing: -0.025em;
+font-weight: 700;
+overflow-wrap: anywhere;
+}
+
+/* 여행 유형 결과 제목 */
+#result-title {
+font-size: clamp(26px, 5vw, 30px);
+line-height: 1.45;
+letter-spacing: -0.035em;
+font-weight: 800;
+color: #172033;
+overflow-wrap: anywhere;
+margin-bottom: 16px;
+}
+
+/* 여행 유형 설명 */
+#result-type-description {
+font-size: 16px;
+line-height: 1.85;
+letter-spacing: -0.015em;
+color: #7C3D20;
+background-color: #FFF8EF;
+border-color: #F5D9BD;
+padding: 16px 18px;
+}
+
+/* AI 팩폭 문구 */
+#result-ai-comment {
+font-size: 16px;
+line-height: 1.9;
+font-weight: 500;
+color: #78350F;
+letter-spacing: -0.01em;
+overflow-wrap: anywhere;
+}
+
+/* 추천 지역 */
+#result-region {
+font-size: 18px;
+line-height: 1.75;
+font-weight: 700;
+color: #1E293B;
+overflow-wrap: anywhere;
+}
+
+/* 체크리스트 */
+#result-checklist {
+font-size: 15px;
+line-height: 1.9;
+color: #475569;
+}
+
+/* 버튼 공통 효과 */
+button {
+-webkit-tap-highlight-color: transparent;
+transition:
+background-color 0.2s ease,
+border-color 0.2s ease,
+box-shadow 0.2s ease,
+transform 0.2s ease;
+}
+
+#options-container button:focus:not(:focus-visible) {
+outline: none;
+box-shadow: none;
+}
+
+#options-container button {
+-webkit-tap-highlight-color: transparent;
+}
+
+/* ========================================
+여행 스타일 맞춤 체크리스트
+======================================== */
+
+.travel-checklist-card {
+border: 1px solid #F1E4D8;
+border-radius: 20px;
+background: linear-gradient(145deg, #FFFCF8, #FFF7ED);
+box-shadow: 0 6px 18px rgba(120, 73, 35, 0.05);
+}
+
+.travel-checklist-card h3 {
+color: #45352D;
+letter-spacing: -0.025em;
+line-height: 1.6;
+}
+
+#result-checklist li {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+margin-bottom: 8px;
+padding: 12px;
+border: 1px solid #F0E7DE;
+border-radius: 12px;
+background-color: #FFFFFF;
+transition:
+background-color 0.2s ease,
+border-color 0.2s ease,
+opacity 0.2s ease;
+}
+
+#result-checklist input[type="checkbox"] {
+width: 18px;
+height: 18px;
+flex-shrink: 0;
+margin-top: 3px;
+accent-color: #EA580C;
+cursor: pointer;
+}
+
+#result-checklist label {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+width: 100%;
+cursor: pointer;
+line-height: 1.7;
+}
+
+#result-checklist li.is-completed {
+background-color: #FFF7ED;
+border-color: #FDBA74;
+}
+
+#result-checklist li.is-completed label {
+color: #9A6B4B;
+text-decoration: line-through;
+text-decoration-color: #C08457;
+}
+
+.checklist-progress-fill {
+width: 0%;
+transition: width 0.3s ease;
+}
+
+.checklist-action-btn {
+min-height: 44px;
+padding: 10px 12px;
+border: 1px solid #E7D5C4;
+border-radius: 12px;
+background-color: #FFFFFF;
+color: #7C3D20;
+font-size: 13px;
+font-weight: 700;
+cursor: pointer;
+}
+
+.checklist-action-btn:hover {
+background-color: #FFF0E0;
+border-color: #FDBA74;
+}
+
+.checklist-action-btn:active {
+transform: scale(0.98);
+}
+
+.checklist-action-btn:focus-visible {
+outline: 3px solid #FDBA74;
+outline-offset: 3px;
+}
+
+/* 화면이 좁은 모바일 */
+@media (max-width: 480px) {
+body {
+font-size: 15px;
+}
+
+#screen-intro,
+#screen-question,
+#screen-result {
+    border-radius: 20px;
+}
+
+#result-title {
+    font-size: 26px;
+}
+
+#result-type-description {
+    font-size: 15px;
+    padding: 14px;
+}
+
+#result-ai-comment {
+    font-size: 15px;
+}
+
+#result-region {
+    font-size: 16px;
+}
+
+#result-checklist {
+    font-size: 14px;
+}
+
+.travel-checklist-card {
+    padding: 16px;
+    border-radius: 16px;
+}
+
+#result-checklist li {
+    padding: 10px;
+    gap: 8px;
+}
+
+.checklist-action-btn {
+    padding: 10px 8px;
+    font-size: 12px;
+}
+
+
+}
+
+/* 움직임 최소화 설정을 사용하는 경우 */
+@media (prefers-reduced-motion: reduce) {
+.fade-in,
+.scale-up {
+animation: none;
+}
+
+button,
+.checklist-progress-fill,
+#result-checklist li,
+.checklist-action-btn {
+    transition: none;
+}
+
+
+}
+/* ========================================
+   PC 화면 레이아웃 및 가독성 개선
+======================================== */
+
+@media (min-width: 1024px) {
+
+    body {
+        font-size: 20px;
+        line-height: 1.7;
+    }
+
+    /* 전체 콘텐츠 영역 */
+    #screen-intro,
+    #screen-question,
+    #screen-result {
+        width: 92%;
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* 메인 제목 */
+    #screen-intro h1 {
+        font-size: 46px;
+    }
+
+    /* 테스트 질문 */
+    #question-text {
+        font-size: 28px;
+    }
+
+    /* 여행 유형 결과 제목 */
+    #result-title {
+        font-size: 42px;
+    }
+
+    /* 여행 유형 설명 */
+    #result-type-description {
+        font-size: 20px;
+        padding: 20px 24px;
+    }
+
+    /* AI 팩폭 문구 */
+    #result-ai-comment {
+        font-size: 20px;
+    }
+
+    /* 추천 지역 */
+    #result-region {
+        font-size: 24px;
+    }
+
+    /* 체크리스트 */
+    #result-checklist {
+        font-size: 20px;
+        line-height: 1.8;
+    }
+
+    #result-checklist li {
+        padding: 16px;
+        gap: 14px;
+        margin-bottom: 12px;
+    }
+
+    /* 체크박스 확대 */
+    #result-checklist input[type="checkbox"] {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* 체크리스트 제목 */
+    .travel-checklist-card h3 {
+        font-size: 24px;
+    }
+
+    /* 체크리스트 버튼 */
+    .checklist-action-btn {
+        font-size: 18px;
+        min-height: 54px;
+        padding: 12px 16px;
+    }
+
+}
+/* ========================================
+   테스트 질문 화면 가독성 개선
+======================================== */
+
+@media (min-width: 1024px) {
+
+    /* 질문 주제 */
+    #q-topic-title {
+        font-size: 20px;
+        padding: 8px 16px;
+    }
+
+    /* 질문 진행 숫자 */
+    #q-progress-text {
+        font-size: 20px;
+        color: #64748B;
+    }
+
+    /* 진행률 막대 */
+    #progress-bar {
+        border-radius: 10px;
+    }
+
+    #progress-bar-parent,
+    #screen-question .h-2\.5 {
+        height: 14px;
+    }
+
+    /* 질문 문구 */
+    #question-text {
+        font-size: 32px;
+        line-height: 1.6;
+    }
+
+    /* 선택지 영역 */
+    #options-container {
+        gap: 20px;
+    }
+
+    /* 선택지 버튼 */
+    #options-container button {
+        min-height: 130px;
+        padding: 12px 6px;
+    }
+
+    /* 선택지 동그라미 */
+    #options-container button > div {
+        width: 80px;
+        height: 80px;
+        border-width: 3px;
+    }
+
+    /* 선택지 글자 */
+    #options-container button > span {
+        font-size: 20px;
+        line-height: 1.5;
+        margin-top: 12px;
+    }
+
+    /* 선택된 동그라미 내부 체크 표시 */
+    #options-container button svg {
+        width: 32px;
+        height: 32px;
+    }
+
+}
+/* ========================================
+   결과 화면 세부 가독성 개선
+======================================== */
+
+@media (min-width: 1024px) {
+
+    /* 작은 소제목 및 안내 문구 */
+    #screen-result .text-xs {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    #screen-result .text-sm {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    /* 여행 경비 시뮬레이터 설명 */
+    #screen-result .text-\[10px\],
+    #screen-result .text-\[11px\] {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* 결과 화면 소제목 */
+    #screen-result h3 {
+        font-size: 24px;
+    }
+
+    /* 체크리스트 진행 상황 */
+    #checklist-count {
+        font-size: 18px;
+    }
+
+    #checklist-progress-text {
+        font-size: 16px;
+    }
+
+    /* 체크리스트 항목 내부 여백 */
+    #result-checklist li {
+        padding: 12px 14px;
+        margin-bottom: 8px;
+    }
+
+    /* 여행 인원수 선택 버튼 */
+    .people-btn {
+        font-size: 18px;
+        min-width: 48px;
+        min-height: 46px;
+    }
+
+    /* 항목별 여행 비용 */
+    #cost-transport,
+    #cost-accommodation,
+    #cost-food,
+    #cost-ticket,
+    #cost-etc {
+        font-size: 22px;
+    }
+
+    /* 총 예상 여행 경비 */
+    #cost-total-amount {
+        font-size: 36px;
+    }
+
+    /* 1인당 예상 여행 경비 */
+    #cost-per-person-amount {
+        font-size: 32px;
+    }
+
+    /* 테스트 다시하기 버튼 */
+    #screen-result button[onclick="restartTest()"] {
+        font-size: 22px;
+        min-height: 60px;
+    }
+
+}
+#display-settings {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 9999;
+    font-family: 'Pretendard', sans-serif;
+}
+
+/* 화면 설정 버튼 */
+#display-settings-btn {
+    min-height: 48px;
+    padding: 12px 20px;
+    background-color: #FFFFFF;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+#display-settings-btn:hover {
+    border-color: #F97316;
+}
+
+/* 설정 메뉴 */
+#display-settings-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 240px;
+    padding: 16px;
+    background-color: #FFFFFF;
+    color: #334155;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+#display-settings-menu[hidden] {
+    display: none;
+}
+
+/* 설정 메뉴 제목 */
+#display-settings-menu h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+/* 테마 선택 버튼 */
+#display-settings-menu button {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    margin-bottom: 6px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    background-color: transparent;
+    color: inherit;
+}
+
+#display-settings-menu button:hover {
+    background-color: rgba(249, 115, 22, 0.12);
+}
+
+#display-settings-menu button.is-active {
+    border-color: #F97316;
+    background-color: rgba(249, 115, 22, 0.12);
+}
+
+/* 키보드 접근성 */
+#display-settings button:focus-visible {
+    outline: 3px solid #F97316;
+    outline-offset: 3px;
+}
+
+/* 모바일 화면 */
+@media (max-width: 480px) {
+    #display-settings {
+        top: 10px;
+        right: 10px;
+    }
+
+    #display-settings-btn {
+        font-size: 14px;
+        padding: 8px 12px;
+        min-height: 40px;
+    }
+
+    #display-settings-menu {
+        width: 210px;
+    }
+
+    body {
+        padding-top: 70px;
+    }
+}
+/* ========================================
+   눈 보호 모드 색상 설정
+======================================== */
+
+body[data-travel-theme="comfort"] {
+    --travel-bg: #E9E0CF;
+    --travel-card: #FAF2E4;
+    --travel-sub-card: #F1E7D5;
+    --travel-text: #493B2E;
+    --travel-sub-text: #705D49;
+    --travel-border: #D8CBB6;
+    --travel-accent: #9A431B;
+    --travel-warm: #F3E0C2;
+    --travel-selected: #EACBA8;
+    --travel-progress: #D8CBB6;
+}
+/* ========================================
+   다크 모드 색상 설정
+======================================== */
+
+body[data-travel-theme="dark"] {
+    color-scheme: dark;
+
+    --travel-bg: #111827;
+    --travel-card: #1F2937;
+    --travel-sub-card: #334155;
+    --travel-text: #F1F5F9;
+    --travel-sub-text: #CBD5E1;
+    --travel-border: #475569;
+    --travel-accent: #FDBA74;
+    --travel-warm: #422F25;
+    --travel-selected: #503724;
+    --travel-progress: #475569;
+}
+/* ========================================
+   눈 보호 모드 및 다크 모드 공통 적용
+======================================== */
+
+/* 전체 배경 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"]) {
+    background-color: var(--travel-bg);
+    color: var(--travel-text);
+}
+
+/* 주요 화면 배경 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+:is(#screen-intro, #screen-question, #screen-result) {
+    background-color: var(--travel-card);
+    color: var(--travel-text);
+    border-color: var(--travel-border);
+}
+
+/* 설정 버튼 및 메뉴 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+:is(#display-settings-btn, #display-settings-menu) {
+    background-color: var(--travel-card);
+    color: var(--travel-text);
+    border-color: var(--travel-border);
+}
+
+/* 일반 카드와 흰색 영역 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+#app :is(.bg-white, .bg-slate-50, .bg-slate-100) {
+    background-color: var(--travel-sub-card);
+}
+
+/* 강조 카드 및 주황색 배경 영역 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+#app :is(.bg-orange-50, .bg-orange-100,
+         .bg-amber-50, .bg-blue-50,
+         [class*="bg-orange-50/"],
+         [class*="bg-orange-100/"]) {
+    background-color: var(--travel-warm);
+}
+
+/* 주요 글자 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+#app :is(h1, h2, h3,
+         .text-slate-900, .text-slate-800,
+         .text-slate-700,
+         #result-title, #result-region,
+         #question-text) {
+    color: var(--travel-text);
+}
+
+/* 설명 및 안내 글자 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+#app :is(.text-slate-600,
+         .text-slate-500,
+         .text-slate-400,
+         #q-progress-text,
+         #result-checklist) {
+    color: var(--travel-sub-text);
+}
+
+/* 강조 글자 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+#app :is(.text-orange-600, .text-orange-700,
+         .text-orange-800, .text-orange-900,
+         .text-amber-800, .text-amber-900,
+         .text-blue-600,
+         #result-ai-comment) {
+    color: var(--travel-accent);
+}
+
+/* 여행 유형 설명 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+#result-type-description {
+    background-color: var(--travel-warm);
+    border-color: var(--travel-border);
+    color: var(--travel-text);
+}
+
+/* 카드 테두리 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+#app :is([class*="border-slate-"],
+         [class*="border-amber-"],
+         [class*="border-orange-100"],
+         [class*="border-orange-200"]) {
+    border-color: var(--travel-border);
+}
+
+/* 체크리스트 카드 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+.travel-checklist-card {
+    background: var(--travel-sub-card);
+    border-color: var(--travel-border);
+}
+
+/* 체크리스트 항목 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+#result-checklist li {
+    background-color: var(--travel-card);
+    border-color: var(--travel-border);
+    color: var(--travel-text);
+}
+
+/* 완료된 체크리스트 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+#result-checklist li.is-completed {
+    background-color: var(--travel-selected);
+    border-color: #F97316;
+}
+
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+#result-checklist li.is-completed label {
+    color: var(--travel-text);
+}
+
+/* 체크리스트 버튼 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+.checklist-action-btn {
+    background-color: var(--travel-card);
+    color: var(--travel-text);
+    border-color: var(--travel-border);
+}
+
+/* 진행률 막대 배경 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+#app .bg-slate-200 {
+    background-color: var(--travel-progress);
+}
+
+/* 여행 경비 합계 카드 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+#app .from-orange-50 {
+    background: var(--travel-warm);
+}
+
+/* 질문 선택지 마우스 효과 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+#options-container button:hover > div.bg-white {
+    background-color: var(--travel-selected);
+    border-color: #F97316;
+}
+
+/* 주요 주황색 버튼 가독성 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+#screen-intro button[onclick="startTest()"] {
+    background: #C4510B;
+    color: #FFFFFF;
+}
+
+/* 선택된 질문 및 인원수 버튼 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+#app .bg-orange-500.text-white {
+    background-color: #C4510B;
+    color: #FFFFFF;
+}
+
+/* 체크리스트 버튼 마우스 효과 */
+body:is([data-travel-theme="comfort"],
+        [data-travel-theme="dark"])
+.checklist-action-btn:hover {
+    background-color: var(--travel-selected);
+}
+/* ========================================
+   즐겨찾기 기능 디자인
+======================================== */
+
+/* 즐겨찾기 공통 색상 */
+#travel-favorites,
+#favorite-add-btn {
+    --fav-card: var(--travel-card, #FFFFFF);
+    --fav-text: var(--travel-text, #334155);
+    --fav-sub-text: var(--travel-sub-text, #64748B);
+    --fav-border: var(--travel-border, #CBD5E1);
+    --fav-accent: var(--travel-accent, #C2410C);
+    --fav-hover: var(--travel-warm, #FFF7ED);
+    --fav-selected: var(--travel-selected, #FFEDD5);
+}
+
+/* 상단 즐겨찾기 위치 */
+#travel-favorites {
+    position: fixed;
+    top: 20px;
+    right: 200px;
+    z-index: 9998;
+}
+
+/* 즐겨찾기 목록 열기 버튼 */
+#favorites-open-btn {
+    min-height: 48px;
+    padding: 12px 20px;
+    background-color: var(--fav-card);
+    color: var(--fav-text);
+    border: 1px solid var(--fav-border);
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+#favorites-open-btn:hover {
+    border-color: #F97316;
+    background-color: var(--fav-hover);
+}
+
+/* 즐겨찾기 목록창 */
+#favorites-panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 380px;
+    max-width: calc(100vw - 24px);
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 20px;
+    background-color: var(--fav-card);
+    color: var(--fav-text);
+    border: 1px solid var(--fav-border);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+#favorites-panel[hidden],
+#favorites-empty[hidden] {
+    display: none;
+}
+
+/* 즐겨찾기 목록 제목 */
+.favorites-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.favorites-header h3 {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+/* 목록 닫기 버튼 */
+#favorites-close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--fav-text);
+}
+
+#favorites-close-btn:hover {
+    background-color: var(--fav-hover);
+}
+
+/* 저장 개수 안내 */
+#favorites-summary {
+    font-size: 15px;
+    color: var(--fav-sub-text);
+    margin-bottom: 15px;
+}
+
+/* 저장된 관광지가 없을 때 */
+#favorites-empty {
+    padding: 28px 10px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--fav-sub-text);
+}
+
+#favorites-empty p:first-child {
+    font-size: 48px;
+    color: #F59E0B;
+}
+
+/* 저장된 관광지 목록 */
+#favorites-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.favorite-item {
+    padding: 16px;
+    border: 1px solid var(--fav-border);
+    border-radius: 12px;
+    background-color: var(--fav-hover);
+}
+
+.favorite-item-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--fav-text);
+    overflow-wrap: anywhere;
+}
+
+.favorite-item-region {
+    font-size: 15px;
+    color: var(--fav-sub-text);
+    margin: 6px 0 12px;
+}
+
+/* 지도 보기 및 삭제 버튼 영역 */
+.favorite-item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.favorite-map-btn,
+.favorite-delete-btn {
+    flex: 1;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid var(--fav-border);
+    border-radius: 8px;
+    background-color: var(--fav-card);
+    color: var(--fav-text);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.favorite-map-btn:hover,
+.favorite-delete-btn:hover {
+    border-color: #F97316;
+    background-color: var(--fav-selected);
+}
+
+/* 결과 화면의 즐겨찾기 추가 버튼 */
+#favorite-add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 20px;
+    padding: 12px 18px;
+    background-color: var(--fav-card);
+    color: var(--fav-accent);
+    border: 2px solid #F59E0B;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* 마우스를 올렸을 때 */
+#favorite-add-btn:not(:disabled):hover {
+    background-color: var(--fav-hover);
+}
+
+/* 관광지가 저장된 상태 */
+#favorite-add-btn.is-saved {
+    background-color: var(--fav-selected);
+    border-color: #F97316;
+}
+
+/* 별 아이콘 */
+#favorite-star-icon {
+    font-size: 28px;
+    line-height: 1;
+    color: #F59E0B;
+}
+
+/* 아직 관광지 정보가 없을 때 */
+#favorite-add-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 저장 상태 안내 */
+#favorite-status-message {
+    margin-top: 8px;
+    font-size: 15px;
+    text-align: center;
+    color: var(--travel-accent, #C2410C);
+}
+
+#favorite-status-message:empty {
+    display: none;
+}
+
+/* 키보드 접근성 */
+#travel-favorites button:focus-visible,
+#travel-favorites a:focus-visible,
+#favorite-add-btn:focus-visible {
+    outline: 3px solid #F97316;
+    outline-offset: 3px;
+}
+
+/* 모바일 화면 대응 */
+@media (max-width: 600px) {
+
+    #travel-favorites {
+        top: 10px;
+        left: 10px;
+        right: auto;
+    }
+
+    #favorites-open-btn {
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    #favorites-panel {
+        left: 0;
+        right: auto;
+        width: 340px;
+        max-width: calc(100vw - 20px);
+    }
+
+    #favorite-add-btn {
+        font-size: 16px;
+        min-height: 48px;
+    }
+
+}
